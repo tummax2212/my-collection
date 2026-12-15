@@ -1,7 +1,8 @@
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for,jsonify
 import sqlite3
 
 app = Flask(__name__)
+app.json.ensure_ascii = False
 
 # Функция для подключения к БД
 def get_db():
@@ -12,14 +13,14 @@ def get_db():
 # === ГЛАВНАЯ СТРАНИЦА ===
 @app.route('/')
 def index():
-    # Задание: Получи все элементы из БД и передай в шаблон
-    # conn = get_db()
-    # cursor = conn.cursor()
-    # cursor.execute("SELECT * FROM items")
-    # items = cursor.fetchall()
-    # return render_template('index.html', items=items)
+    #Задание: Получи все элементы из БД и передай в шаблон
+    conn = get_db()
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM items")
+    items = cursor.fetchall()
+    return render_template('index.html', items=items)
     
-    return render_template('index.html', items=[])  # Пока возвращаем пустой список
+    
 
 # === СТРАНИЦА ЭЛЕМЕНТА ===
 @app.route('/item/<int:item_id>')
@@ -31,7 +32,7 @@ def item(item_id):
     # item = cursor.fetchone()
     # return render_template('item.html', item=item)
     
-    return "Страница элемента (доделай!)"
+     return "Страница элемента (доделай!)"
 
 # === ФОРМА ДОБАВЛЕНИЯ ===
 @app.route('/add', methods=['GET', 'POST'])
@@ -65,13 +66,13 @@ def about():
 @app.route('/api/items')
 def api_items():
     # Задание: Верни все элементы в формате JSON
-    # conn = get_db()
-    # cursor = conn.cursor()
-    # cursor.execute("SELECT * FROM items")
-    # items = [dict(row) for row in cursor.fetchall()]
-    # return jsonify(items)
+    conn = get_db()
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM items")
+    items = [dict(row) for row in cursor.fetchall()]
+    return jsonify(items)
     
-    return "API (доделай!)"
+  
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=True) 

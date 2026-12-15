@@ -9,16 +9,18 @@
 <div class="controls">
     <input type="text" id="search" placeholder="Поиск по названию...">
     <select id="filter">
-        <option value="all">Все жанры</option>
         <!-- Добавь сюда опции жанров -->
+         <option value="">все жанры</option>
+                <option value="Экшен">Экшен</option>
+                <option value="Фэнтези">Фэнтези</option>
+                <option value="Драма">Драма</option>
     </select>
 </div>
 
 <!-- Задание: Создай сетку карточек -->
 <div class="grid" id="items-grid">
-    <!-- Здесь будут карточки из БД -->
-    <!-- Используй цикл: {% for item in items %} ... {% endfor %} -->
-    
-    <p>Пока нет элементов рпарарапара. <a href="{{ url_for('add') }}">Добавить первый!</a></p>
+    <p class="loading-msg">Загрузка каталога...</p>
+        </div>
+
 </div>
 {% endblock %}

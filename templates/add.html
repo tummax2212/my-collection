@@ -6,35 +6,40 @@
 <h2>Добавить новый элемент</h2>
 
 <!-- Задание: Создай или дополни форму для добавления элемента (новой карточки) -->
- <!-- Ниже представлен шаблон-пример -->
-<form method="POST" action="{{ url_for('add') }}">
-    <div class="form-group">
-        <label for="title">Название</label>
-        <input type="text" id="title" name="title" required>
-    </div>
-
-    <div class="form-group">
-        <label for="year">Год</label>
-        <input type="number" id="year" name="year" required>
-    </div>
-
-    <div class="form-group">
-        <label for="genre">Жанр</label>
-        <select id="genre" name="genre" required>
-            <!-- Добавь сюда опции жанров -->
-        </select>
-    </div>
-
-    <div class="form-group">
-        <label for="image_url">Ссылка на картинку</label>
-        <input type="url" id="image_url" name="image_url" placeholder="https://...">
-    </div>
-
-    <div class="form-group">
-        <label for="description">Описание</label>
-        <textarea id="description" name="description"></textarea>
-    </div>
-
-    <button type="submit" class="btn">Добавить</button>
-</form>
-{% endblock %}
+<!-- Ниже представлен шаблон-пример -->
+<form method="POST" action="{{ url_for('add') }}" id="add-form">
+    /textarea>
+    <form method="POST" action="{{ url_for('add') }}" id="add-form">
+        <div class="form-group">
+            <label for="title">Название</label>
+            <input type="text" id="title" name="title" required minlength="3" placeholder="Например: Атака титанов">
+            <span class="error-message"></span>
+        </div>
+        <div class="form-group">
+            <label for="year">Год</label>
+            <input type="number" id="year" name="year" required min="1950" max="2027" placeholder="2023">
+            <span class="error-message"></span>
+        </div>
+        <div class="form-group">
+            <label for="genre">Жанр</label>
+            <select id="genre" name="genre" required>
+                <option value="" disabled selected>Выберите жанр</option>
+                <option value="Экшен">Экшен</option>
+                <option value="Фэнтези">Фэнтези</option>
+                <option value="Драма">Драма</option>
+                <option value="Ужасы">Ужасы</option>
+            </select>
+            <span class="error-message"></span>
+        </div>
+        <div class="form-group">
+            <label for="image_url">Ссылка на картинку</label>
+            <input type="url" id="image_url" name="image_url" placeholder="https://...">
+            <span class="error-message"></span>
+        </div>
+        <div class="form-group">
+            <label for="description">Описание</label>
+            <textarea id="description" name="description" rows="3"></textarea>
+            <span class="error-message"></span>
+        </div>
+        <button type="submit" class="btn">Добавить</button>
+    </form>
