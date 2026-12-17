@@ -26,33 +26,33 @@ def index():
 @app.route('/item/<int:item_id>')
 def item(item_id):
     # Задание: Получи один элемент по ID из БД
-    # conn = get_db()
-    # cursor = conn.cursor()
-    # cursor.execute("SELECT * FROM items WHERE id = ?", (item_id,))
-    # item = cursor.fetchone()
-    # return render_template('item.html', item=item)
-    
-     return "Страница элемента (доделай!)"
+    conn = get_db()
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM items WHERE id = ?", (item_id,))
+    item = cursor.fetchone()
+    return render_template('item.html', item=item)
+
+    return"Страница элемента (доделай!)"
 
 # === ФОРМА ДОБАВЛЕНИЯ ===
 @app.route('/add', methods=['GET', 'POST'])
 def add():
     if request.method == 'POST':
         # Задание: Получи данные из формы и сохрани в БД
-        # title = request.form['title']
-        # year = request.form['year']
-        # genre = request.form['genre']
-        # image_url = request.form['image_url']
-        # description = request.form['description']
+        title = request.form['title']
+        year = request.form['year']
+        genre = request.form['genre']
+        image_url = request.form['image_url']
+        description = request.form['description']
         
-        # conn = get_db()
-        # cursor = conn.cursor()
-        # cursor.execute("""
-        #     INSERT INTO items (title, year, genre, image_url, description)
-        #     VALUES (?, ?, ?, ?, ?)
-        # """, (title, year, genre, image_url, description))
-        # conn.commit()
-        
+        conn = get_db()
+        cursor = conn.cursor()
+        cursor.execute("""
+                INSERT INTO items (title, year, genre, image_url, description)
+            VALUES (?, ?, ?, ?, ?)
+        """, (title, year, genre, image_url, description))
+        conn.commit()
+            
         return redirect(url_for('index'))
     
     return render_template('add.html')
@@ -71,8 +71,6 @@ def api_items():
     cursor.execute("SELECT * FROM items")
     items = [dict(row) for row in cursor.fetchall()]
     return jsonify(items)
-    
-  
 
 if __name__ == '__main__':
     app.run(debug=True) 
